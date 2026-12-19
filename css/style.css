@@ -1,1600 +1,825 @@
-/**********************************************************************************
-    INITIALIZING
- *********************************************************************************/
- * {
+/* ------------------------------------------------------------------------------------------------------
+    SETTINGS
+    To use Massilia and FreightText Pro, add your Adobe Fonts link to each page's <head>,
+    then put "massilia" and "freight-text-pro" first in the two font lists below.
+ ----------------------------------------------------------------------------------------------------- */
+:root {
+    --font-heading: "Commissioner", system-ui, sans-serif;
+    --font-body: "Newsreader", Georgia, serif;
+    --font-small: "Source Sans 3", system-ui, sans-serif;
+
+    --blue: #044bd9;
+    --light-blue: #80c7f2;
+    --pale-blue: #ceecf2;
+    --line: #d9d9d9;
+    --muted: #767676;
+
+    --side: 80px;   /* Space outside the vertical grid lines */
+    --cell: 20px;   /* Padding inside a grid cell */
+    --text: 37px;   /* Padding for text-only cells */
+}
+
+/* ------------------------------------------------------------------------------------------------------
+    BASE
+ ----------------------------------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
-    /* outline: 1px solid red; */
 }
 
-p, h4, li {
-    font-family: "Source Sans 3", system-ui;
-    font-weight: normal;
-    line-height: 28px;
-    font-size: 18px;
+[hidden] {
+    display: none !important;
 }
 
-h1, h2, h3 {
-    font-family: "Source Code Pro", monospace;
-    font-weight: bold;
+body {
+    background: #fff;
+    color: #000;
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+}
+
+body.menu-is-open {
+    overflow: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
 }
 
 a {
+    color: inherit;
     text-decoration: none;
 }
 
-
-/**********************************************************************************
-    UTILITIES
- *********************************************************************************/
-.container {
-    padding: 0 20px;
+ul,
+ol {
+    list-style: none;
 }
 
-
-/**********************************************************************************
-    NAVIGATION SECTION
- *********************************************************************************/
- /* Active state for navigation links */
-
- nav {
-    background-color: white;
-    padding: 10px 0;
-
-    ul {
-        width: 100%;
-        list-style: none;
-        display: flex;
-        justify-content: flex-end;
-        align-items: center;
-        
-
-
-        li {
-            list-style: none;
-            text-align: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 140px;
-
-
-            a {
-                height: 50px;
-                text-decoration: none;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                border: 2px solid black;
-                padding: 0.5rem;
-                margin: 0.5rem 0.5rem;
-                height: 50px;
-                width: 90%;
-                background-color: white;
-                border-radius: 10px;
-                color: black;
-                font-family: "Source Sans 3", system-ui;
-                font-size: 18px;
-                font-weight: 500;
-                transition: background-color 0.3s ease;
-
-
-                span {
-                    margin-left: 5px;
-                    margin-top: 5px;
-                }
-            }
-
-            /* HOVER */
-            a:hover {
-                background-color: black;
-                color: white;
-            
-                span img {
-                    filter: invert(100%);
-                  }
-            }
-            
-        }
-
-        /* LOGO */
-        li:first-child {
-            margin-right: auto;
-            margin-left: 0;
-            width: 80px;
-            padding: 0;
-            
-        
-            a {
-                border: none;
-                margin: 0;
-                padding: 0;
-                background-color: transparent;
-            }
-        
-            a:hover {
-                background-color: transparent;
-            }
-        }
-
-        
-    }
-
-    
- }
-
-
-
- .menu {
-    margin-right: 10px;
- }
-
-
-.hide-on-mobile {
-    display: none;
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.2;
 }
 
- /* Menu Icon */
- .menu li:last-child {
-     padding: 0;
-     margin: 0;
-     width: 80px;
-     a {
-         border: none;
-         margin: 0;
-         padding: 0;
-         background-color: transparent;
-     }
- 
-     a:hover {
-         background-color: transparent;
-     }
- }
+h3 {
+    font-size: 32px;
+}
 
+:focus-visible {
+    outline: 3px solid var(--light-blue);
+    outline-offset: 3px;
+}
 
-/* SIDEBAR SECTION */
-.sidebar {
-    position: fixed;
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    z-index: 20;
+    padding: 12px 16px;
+    background: var(--blue);
+    color: #fff;
+}
+
+.skip-link:focus {
+    left: 16px;
+    top: 16px;
+}
+
+.icon {
+    width: 16px;
+    height: 16px;
+    flex: none;
+}
+
+/* ------------------------------------------------------------------------------------------------------
+    GRID: every section is a .row (horizontal line) with a .grid inside (vertical lines)
+ ----------------------------------------------------------------------------------------------------- */
+.row {
+    border-bottom: 1px solid var(--line);
+    padding: 0 var(--side);
+}
+
+.grid {
+    display: grid;
+    max-width: 1280px;
+    margin: 0 auto;
+    border: solid var(--line);
+    border-width: 0 1px;
+}
+
+.two {
+    grid-template-columns: 1fr 1fr;
+}
+
+.three {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.grid > * {
+    min-width: 0;
+    border-right: 1px solid var(--line);
+}
+
+.grid > *:last-child {
+    border-right: 0;
+}
+
+.cell {
+    padding: var(--cell);
+}
+
+.cell-text {
+    padding: 30px var(--text) 40px;
+}
+
+.cell-text > * + *,
+.stack > * + * {
+    margin-top: 24px;
+}
+
+.spacer {
+    height: 110px;
+}
+
+/* ------------------------------------------------------------------------------------------------------
+    NAVIGATION
+ ----------------------------------------------------------------------------------------------------- */
+.nav {
+    position: sticky;
     top: 0;
-    right: 0;
-    height: 100vh;
-    width: 100%;
-    z-index: 2; /* Higher priority than .background-nav */
-    background-color: black;
+    z-index: 10;
+    background: #fff;
+}
+
+.nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1280px;
+    height: 73px;
+    margin: 0 auto;
+}
+
+.nav-links {
+    display: flex;
+    gap: 40px;
+}
+
+.nav a,
+.footer-links a {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.nav-links a,
+.footer-links a,
+.strip h2 a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-links a:hover,
+.nav-links [aria-current] {
+    color: var(--blue);
+}
+
+.nav-links [aria-current] {
+    font-weight: 700;
+}
+
+.menu-button {
     display: none;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    padding: 10px 0;
-
-
-    li:last-child {
-        img {
-            filter: invert(100%);
-        }
-    }
-
-
-    li {
-        width: 100%;
-        
-        a {
-            width: 100%;
-            background-color: black;
-            color: white;
-            border: 2px solid white;
-            margin: 0.5rem 1rem;
-        }
-    
-        a:hover {
-            background-color: white;
-            color: black;
-    
-            span img {
-                filter: invert(0%);
-            }
-        }
-    }
-
-    /* Logo for sidebar */
-    li:first-child {
-        background-color: black;
-        width: 100%;
-        margin: 0px 0px;
-        margin-bottom: 100px;
-        padding: 0 20px;
-    
-        a {
-            background-color: black;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-    
-            img:first-child {
-                filter: invert(100%);
-            }
-
-            /* Close Icon */
-            .close {
-                float: right;
-            }
-        }
-    
-        a:hover {
-            background-color: black;
-            color: white;
-        }
-    }
-
+    width: 43px;
+    height: 43px;
+    border: 0;
+    background: none;
+    cursor: pointer;
 }
 
-/* ACTIVE */
-.current-page {
-    background-color: black;
-    color: white;
-
-    span img {
-        filter: invert(100%);
-      }
+.mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    overflow-y: auto;
+    background: #000;
+    color: #fff;
 }
 
-.menu-icon {
+.mobile-menu-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 74px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--line);
+}
+
+.mobile-menu .menu-button {
     display: block;
 }
 
+.mobile-menu li {
+    padding: 0 16px;
+    border-bottom: 1px solid var(--line);
+}
+
+.mobile-menu li a {
+    display: block;
+    padding: 26px 16px;
+    border: solid var(--line);
+    border-width: 0 1px;
+    font-family: var(--font-heading);
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.mobile-menu [aria-current] {
+    color: var(--light-blue);
+}
 
 /* ------------------------------------------------------------------------------------------------------
-    HOME PAGE
-    HOME PAGE
+    BUTTONS
  ----------------------------------------------------------------------------------------------------- */
-
-/**********************************************************************************
-    SHOWCASE SECTION
- *********************************************************************************/
-header {
-    margin: 40px 0 70px 0;
-
-    .container {
-        display: grid;
-        grid-template-areas: 
-            "section1"
-            "section2";
-
-        .intro-details {
-            grid-area: section2;
-        }
-
-        .profile-image {
-            grid-area: section1;
-        }
-    }
-}
-
- .profile-image {
-    display: grid;
-    place-items: center;
-    padding: 0 0 40px 0;
-
-    img {
-        width: 315px;
-        border: 4px solid black;
-        border-radius: 20px;
-     }
- }
-
-
- .intro-details {
-    div:first-child {
-        margin-bottom: 50px;
-
-        p {
-            font-size: 40px;
-            line-height: 50px;
-        }
-
-        p:last-child {
-            color: #351FE9;
-            font-weight: bold;
-        }
-    }
-
-    div:nth-of-type(2) {
-        p {
-            font-size: 18px;
-            margin-bottom: 40px;
-
-            span {
-                font-weight: bold;
-            }
-            
-        }
-    }
- }
-
-
-/**********************************************************************************
-    BUTTONS SECTION
- *********************************************************************************/
-.btn-1 {
-    border-radius: 10px;
-    background: #044BD9;
-    padding: 15px 30px;
-    border: none;
-    
-
-    a {
-        color: #FFF;
-        text-align: center;
-        font-size: 20px;
-        font-style: italic;
-        font-weight: 500;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: background-color 0.3s ease;
-
-        span:last-child {
-            filter: invert(100%);
-            margin-left: 10px;
-        }
-    }
-
-}
-
-.btn-1:hover {
-    background: #80C7F2;
-}
-
-.btn-2 {
-    border-radius: 10px;
-    background: black;
-    padding: 15px 25px;
-    border: none;
-    
-
-    a {
-        color: #FFF;
-        text-align: center;
-        font-size: 20px;
-        font-style: italic;
-        font-weight: 500;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: background-color 0.3s ease;
-
-        span:last-child {
-            filter: invert(100%);
-            margin-left: 10px;
-        }
-    }
-
-}
-
-.btn-2:hover {
-    background: white;
-
-    a {
-        color: black;
-    }
-
-    span:last-child {
-        filter: invert(0%);
-    }
-}
-
-
-/**********************************************************************************
-    FEATURED PORTFOLIO SECTION
- *********************************************************************************/
-
-.featured-portfolio-section {
-    margin: 180px 0px 30px 0px;
-
-    h1 {
-        font-size: 60px;
-        margin-bottom: 25px;
-    }
-
-    h3 {
-        font-size: 30px;
-        margin-bottom: 20px;
-    }
-}
-
-
-.featured-portfolio-cards {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 30px;
+.button {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    margin: 60px 0px;
-
-    .featured-portfolio-card {
-        display: grid;
-        width: 100%;
-        height: 350px;
-        margin: 0 auto;
-        border-radius: 15px;
-        align-items: end;
-        color: white;
-    
-        > * {
-            grid-area: 1 / 1;
-        }
-    }
-}
-
-
-.featured-portfolio-card:nth-of-type(1) {
-    background-image: url("../img/roadtraffic.svg");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
-}
-
-.featured-portfolio-card:nth-of-type(2) {
-    background-image: url("../img/realestate.svg");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
-}
-
-.featured-portfolio-card:nth-of-type(3) {
-    background-image: url("../img/meteoritelandings.svg");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
-}
-
-
-.featured-portfolio-card:nth-of-type(4) {
-    background-image: url("../img/spacex.svg");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
-}
-
-.featured-portfolio-section .gradient {
-    background: linear-gradient(180deg, rgba(201, 201, 201, 0.00) 0%, #000 100%);
-    width: 100%;
-    height: 100%;
-    border-radius: 15px;
-}
-
-.featured-portfolio-section .descriptions {
-    margin: 20px 20px;
-
-    div {
-        float: left;
-    }
-
-    img {
-        float: right;
-    }
-}
-
-
-/**********************************************************************************
-    FOOTER SECTION
- *********************************************************************************/
-footer {
-    margin-top: 200px;
-    background-color: #EEE;
-    padding: 100px 0px 110px 0px;
-
-    .footer {
-        background-color: #044BD9;
-        
-        .container {
-            padding: 30px 20px;
-            padding-bottom: 50px;
-            display: grid;
-    
-    
-            .contact-information {
-                display: grid;
-                align-self: center;
-                justify-content: center;
-    
-                a {
-                    text-decoration: none;
-                }
-    
-                h1 {
-                    color: white;
-                    font-size: 40px;
-                    margin: 20px 0 50px 0;
-                    text-align: center;
-                }
-    
-            }            
-        }
-    }
-}
-
-.contact-buttons {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 20px;
     gap: 10px;
+    padding: 11px 15px;
+    border-radius: 5px;
+    background: var(--blue);
+    color: #fff;
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 24px;
+    transition: background 0.2s ease;
 }
 
-.email-me {
-    background-color: black;
-    color: white;
-    padding: 15px 15px;
-    border-radius: 10px;
-    text-align: center;
-    width: 320px;
+.button:hover {
+    background: #000;
+}
+
+.button-group {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 70px;
-
-    span {
-        color: #80C7F2;
-    }
+    flex-wrap: wrap;
+    gap: 16px;
 }
 
-.copyright {
-    background-color: white;
+.button-row {
+    padding: 34px var(--text);
+}
+
+.email {
+    display: inline-block;
+    padding: 14px 22px;
     border-radius: 10px;
-    display: grid;
-    align-self: center;
-    justify-content: center;
-    padding: 30px 0px;
-
-    div {
-        display: grid;
-        place-items: center;
-    }
-
-    span {
-        font-weight: bold;
-    }
+    background: #000;
+    color: #fff;
+    font-family: var(--font-small);
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 600;
 }
 
-
-/* FOOTER MENU */
-.nav-footer-menu {
-    margin-top: 60px;
-
-    ul {
-        display: grid;
-        grid-template-columns: 1fr;
-        align-items: center;
-        justify-content: center;
-        row-gap: 30px;
-
-        li {
-            list-style: none;
-            text-align: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            a {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                text-decoration: none;
-                background-color: #EEE;
-                border: 2px solid black;
-                border-radius: 10px;
-                color: black;
-                width: 140px;
-                height: 50px;
-                font-family: "Source Sans 3", system-ui;
-                font-size: 18px;
-                font-weight: 500;
-            }
-
-            a:hover {
-                background-color: black;
-                color: white;
-            }
-
-            /* ACTIVE */
-            .current-page {
-                background-color: black;
-                color: white;
-
-                span img {
-                    filter: invert(100%);
-                }
-            }
-        }
-    }
+.email a {
+    color: var(--light-blue);
 }
 
-
-
-
-
-/* .nav-footer-menu ul li a.active {
-    background-color: black;
-    color: white;
-} */
-
-
-
-
-/**********************************************************************************
-    RESPONSIVENESS SECTION
- *********************************************************************************/
-@media screen and (max-width: 344px) {
-    /************************************************************
-        SHOWCASE SECTION
-    *************************************************************/
-    .profile-image img {
-        width: 300px;
-    }
-
-    /************************************************************
-        FEATURED SECTION
-    *************************************************************/
-    .featured-portfolio-section {
-        h1 {
-            font-size: 54px;
-        }
-    }
-
-    /************************************************************
-        FOOTER SECTION
-    *************************************************************/
-    .contact-buttons {
-        display: grid;
-        grid-template-areas: 
-            "section1"
-            "section2";
-
-        button:first-child {
-            grid-area: section1;
-        }
-
-        button:last-child {
-            grid-area: section2;
-        }
-    }
-
-    .email-me {
-        width: 100%;
-    }
-
+.email a:hover,
+.footer-links a:hover,
+.strip h2 a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
- 
-@media screen and (min-width: 768px) {
-    /************************************************************
-        NAVIGATION SECTION
-    *************************************************************/
-    nav ul {
-        padding-right: 15px;
-    }
-
-    .hide-on-mobile {
-        display: block;
-    }
-
-    .menu-icon {
-        display: none;
-    }
-
-    /************************************************************
-        SHOWCASE SECTION
-    *************************************************************/
-    header {
-        .container {
-            display: grid;
-            gap: 30px;
-            grid-template-areas: 
-                "section2 section1";
-    
-            .intro-details {
-                grid-area: section2;
-            }
-    
-            .profile-image {
-                grid-area: section1;
-            }
-        }
-    }
-
-    .intro-details {
-        div:first-child {
-            margin-bottom: 105px;
-            margin-top: 30px;
-        }
-    }
-
-    .profile-image {
-        img {
-            width: 430px;
-         }
-     }
-
-
-    /************************************************************
-        FEATURED PORTFOLIO SECTION
-    *************************************************************/
-    .featured-portfolio-section {
-        margin-top: 80px;
-    }
-
-    .featured-portfolio-cards {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 30px;
-    }
-
-
-    /************************************************************
-        FOOTER SECTION
-    *************************************************************/
-    footer {
-        div:nth-of-type(2) {
-            display: grid;
-            align-items: center;
-            justify-content: center;
-        }
-    }
-    .nav-footer-menu {
-        margin: 80px 0px 0 0px;
-    
-        ul {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 40px;
-        }
-    }
-    
-}
-
-
-@media screen and (min-width: 1024px) {
-    /**********************************************************************************
-        UTILITIES
-    *********************************************************************************/
-    .container, nav {
-        max-width: 1360px;
-        margin: 0 auto;
-    }
-
-    /************************************************************
-        SHOWCASE SECTION
-    *************************************************************/
-    header {
-        .container {
-            gap: 170px;
-        }
-    }
-
-    .intro-details {
-        margin-left: 30px;
-     }
-
-     .profile-image {
-        margin-right: 30px;
-     }
-
-    /************************************************************
-        FEATURED PORTFOLIO SECTION
-    *************************************************************/
-    .featured-portfolio-card {
-        height: 550px;
-    }
-
-    .featured-portfolio-card .gradient,
-    .featured-portfolio-card .descriptions {
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 0.3s ease, visibility 0.3s ease; /* Smooth transition */
-    }
-
-    /* Show elements on hover */
-    .featured-portfolio-card:hover .gradient,
-    .featured-portfolio-card:hover .descriptions {
-        opacity: 1;
-        visibility: visible;
-    }
-
-    /************************************************************
-        FOOTER SECTION
-    *************************************************************/
-    footer {
-        margin-top: 200px;
-        background-color: #EEE;
-        padding: 100px 0px 110px 0px;
-    
-        .footer {
-            background-color: transparent;
-            
-            .container {
-                background-color: #044BD9;
-                border-radius: 20px;
-                padding: 30px 60px;
-                padding-bottom: 50px;
-                display: grid;
-                grid-template-areas:
-                    "section1 section2";
-
-                .contact-information {
-                    grid-area: section2;
-                }
-
-                .copyright {
-                    grid-area: section1;
-                }
-            }
-        }
-    }
-    
-}
-
-
-
-/**********************************************************************************
-    ANIMATIONS SECTION
- *********************************************************************************/
- @keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(50px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.profile-image img {
-    animation: fadeIn 1s ease-in-out;
-    animation-fill-mode: forwards;
-    opacity: 0;
-}
-
-.scroll-fade {
-    opacity: 0;
-    transform: translateY(50px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.scroll-fade.show {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-
 
 /* ------------------------------------------------------------------------------------------------------
-    PORTFOLIO PAGE
-    PORTFOLIO PAGE
+    BIG TITLES
  ----------------------------------------------------------------------------------------------------- */
-
-/**********************************************************************************
-    PORTFOLIO CARDS
- *********************************************************************************/
-.portfolio-title {
-    margin: 50px 0px 30px 0px;
-
-    h1 {
-        font-size: 26px;
-        margin-bottom: 25px;
-        margin-top: 20px;
-    }
-
-    h4 {
-        font-size: 24px;
-        margin-bottom: 18px;
-    }
+.title {
+    padding: 36px 62px 60px;
 }
 
-
-.portfolio-cards {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 30px;
-    align-items: center;
-    justify-content: center;
-    margin: 60px 0px;
+.title h1,
+.title h2 {
+    font-size: clamp(40px, 7.5vw, 96px);
+    line-height: 1.125;
+    text-transform: uppercase;
 }
 
-.portfolio-card {
-    display: grid;
-    width: 100%;
-    height: 350px;
-    margin: 0 auto;
-    border-radius: 15px;
-    align-items: end;
-    color: white;
-
-    > * {
-        grid-area: 1 / 1;
-    }
+.subtitle {
+    margin-top: 18px;
+    font-size: 32px;
+    line-height: 1.25;
 }
 
-.portfolio-card .gradient {
-    background: linear-gradient(180deg, rgba(201, 201, 201, 0.00) 0%, #000 100%);
+.lead {
+    max-width: 840px;
+    margin-top: 22px;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.35;
+}
+
+/* ------------------------------------------------------------------------------------------------------
+    BLACK STRIP
+ ----------------------------------------------------------------------------------------------------- */
+.strip {
+    background: #000;
+    color: #fff;
+}
+
+.strip .grid > * {
+    padding: 28px 36px 45px;
+}
+
+.strip h2 {
+    font-size: 20px;
+    text-transform: uppercase;
+}
+
+.strip p,
+.strip ul {
+    margin-top: 12px;
+    line-height: 1.3;
+}
+
+/* ------------------------------------------------------------------------------------------------------
+    PROJECT CARDS AND PICTURES
+ ----------------------------------------------------------------------------------------------------- */
+.picture {
+    overflow: hidden;
+    aspect-ratio: 520 / 433;
+    background: var(--line);
+}
+
+.picture img {
     width: 100%;
     height: 100%;
-    border-radius: 15px;
+    object-fit: cover;
 }
 
-#road-traffic {
-    background-image: url("../img/roadtraffic.svg");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
+/* The artwork files have rounded corners: zoom in slightly so the corners stay square */
+.picture-art img {
+    transform: scale(1.04);
+    transition: transform 0.3s ease;
 }
 
-#superstore {
-    background-image: url("../img/superstore.svg");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
+.card {
+    display: block;
+    padding: var(--cell) var(--cell) 60px;
 }
 
-#meteorite-landings {
-    background-image: url("../img/meteoritelandings.svg");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
+.card h3 {
+    margin-top: 17px;
 }
 
-#spacex {
-    background-image: url("../img/spacex.svg");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
+.card p {
+    margin-top: 14px;
+    line-height: 1.3;
 }
 
-#border-crossing {
-    background-image: url("../img/bordercrossing.svg");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
+a.card:hover .picture-art img {
+    transform: scale(1.09);
 }
 
-#crime-analysis {
-    background-image: url("../img/crimeanalysis.svg");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
+a.card:hover h3 {
+    color: var(--blue);
 }
 
-#real-estate {
-    background-image: url("../img/realestate.svg");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
+.picture-contain {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    background: var(--pale-blue);
 }
 
-#electric-vehicles {
-    background-image: url("../img/electricvehicles.svg");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
+.picture-contain img {
+    width: auto;
+    height: auto;
+    max-height: 76%;
+    object-fit: contain;
 }
 
-#plastic-pollution {
-    background-image: url("../img/plasticpollution.svg");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
+.picture-contain.blue {
+    background: var(--light-blue);
 }
 
-#beer {
-    background-image: url("../img/beeranalysis.svg");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
+.label {
+    color: var(--blue);
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: uppercase;
 }
-
-#breast-cancer {
-    background-image: url("../img/breastcancer.svg");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
-}
-
-
-.portfolio-card .descriptions {
-    margin: 20px 20px;
-}
-
-.portfolio-card .descriptions div {
-    float: left;
-}
-
-.portfolio-card .descriptions img {
-    float: right;
-}
-
-
-/**********************************************************************************
-    PORTFOLIO RESPONSIVENESS
- *********************************************************************************/
-@media screen and (min-width: 768px) {
-    /************************************************************
-        PORTFOLIO CARDS
-    *************************************************************/
-    .portfolio-cards {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-    }
-}
-
-
-@media screen and (min-width: 1024px) {
-    /************************************************************
-        PORTFOLIO CARDS
-    *************************************************************/
-    .portfolio-cards {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-    }
-
-    .portfolio-card .gradient,
-    .portfolio-card .descriptions {
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 0.3s ease, visibility 0.3s ease; /* Smooth transition */
-    }
-
-    /* Show elements on hover */
-    .portfolio-card:hover .gradient,
-    .portfolio-card:hover .descriptions {
-        opacity: 1;
-        visibility: visible;
-    }
-}
-
 
 /* ------------------------------------------------------------------------------------------------------
-    ABOUT ME PAGE
-    ABOUT ME PAGE
+    HOME
  ----------------------------------------------------------------------------------------------------- */
-/**********************************************************************************
-    ABOUT ME SECTION
- *********************************************************************************/
-.about-me-picture {
-    display: flex;
-    justify-content: center;
-
-    img {
-        width: 320px;
-        border: 4px solid black;
-        border-radius: 15px;
-    }
+.profile img {
+    object-position: 50% 18%;
 }
 
-.about-content {
-    margin-bottom: 40px;
-    width: 100%;
+.hello {
+    margin-top: 17px;
+    font-size: 36px;
+    font-weight: 400;
 }
 
-.about-title {
-    font-size: 60px;
-    padding: 30px 0px;
+.hello .name,
+.hello .typed-cursor {
+    color: var(--blue);
+    font-weight: 700;
 }
 
-.about-me-section {
-    display: grid;
-    grid-template-areas: 
-        "section1";
-}
-
-.about-me-picture {
-    margin-bottom: 60px;
-}
-
-.about-me-description {
-    padding-top: 10px;
-    max-width: 100%; /* Prevent it from extending beyond the viewport */
-    word-wrap: break-word; /* Ensure long words break to the next line */
-  }
-
-.about-me-description a {
-    text-decoration: none;
-}
-
-
-/**********************************************************************************
-    RESUME SECTION
- *********************************************************************************/
-/* EDUCATION */
-.resume-container {
-    background-color: #CEECF2;
-    padding: 67px 20px;
-}
-
-.resume-container h1 {
-    font-size: 60px;
-    margin-bottom: 30px;
-}
-
-.education h2 {
-    margin: 30px 0px;
-    font-size: 40px;
-}
-
-.education section {
-    background-color: #044BD9;
-    color: white;
-    padding: 40px 25px;
-    margin: 20px 0px;
-    height: 350px;
-    border-radius: 15px;
-    display: grid;
-    grid-template-areas: 
-        "section1"
-        "section2";
-    
-    div:nth-of-type(1) {
-        grid-area: section2;
-        margin-top: 67px;
-
-        h4 {
-            font-size: 34px;
-            line-height: 42px;
-            margin-bottom: 15px;
-        }
-
-        p {
-            font-size: 22px;
-        }
-    }
-
-    div:nth-of-type(2) {
-        grid-area: section1;
-        text-align: end;
-    }
-
-}
-
-
-/* EXPERIENCES */
-.experiences h2 {
-    margin: 30px 0px;
-    margin-top: 160px;
-    font-size: 40px;
-}
-
-.experiences section {
-    background-color: black;
-    color: white;
-    padding: 40px 25px;
-    margin: 20px 0px;
-    height: 350px;
-    border-radius: 15px;
-    display: grid;
-    grid-template-areas: 
-        "section1"
-        "section2";
-    
-    div:nth-of-type(1) {
-        grid-area: section2;
-        margin-top: 67px;
-
-        h4 {
-            font-size: 34px;
-            line-height: 42px;
-            margin-bottom: 15px;
-        }
-
-        p {
-            font-size: 22px;
-        }
-    }
-
-    div:nth-of-type(2) {
-        grid-area: section1;
-        text-align: end;
-    }
-
-}
-
-
-/* SKILLS */
-.skills h2 {
-    margin: 30px 0px;
-    margin-top: 160px;
-    font-size: 40px;
-}
-
-.skills section {
-    margin-bottom: 20px;
-}
-
-.skills section div {
-    border: 2px solid black;
-    background-color: white;
-    border-radius: 15px;
-    padding: 20px 25px;
-    height: 360px;
-}
-
-.skills section div h4 {
-    background-color: black;
-    font-size: 26px;
-    text-align: center;
-    font-weight: 600;
-    color: white;
-    padding: 15px;
-    border-radius: 10px;
-    margin-bottom: 30px;
-}
-
-.skills section div ul {
-    padding-left: 50px;
-    font-size: 20px;
-    line-height: 30px;
-}
-
-/************************************************************
-    HOBBIES SECTION
-*************************************************************/
-.hobbies {
-    margin-top: 120px;
-    padding-left: 20px;
-    padding-right: 20px;
-}
-
-.hobbies-container h1 {
-    font-size: 60px;
-    margin-bottom: 30px;
-}
-
-.hobbies-container p:nth-of-type(1) {
+.intro {
+    margin: 16px 0 22px;
+    color: var(--muted);
     font-size: 18px;
+    font-weight: 400;
 }
 
-.design-hobbies {
-    margin-top: 70px;
+.intro strong {
+    color: #000;
+    font-weight: 600;
 }
 
-.bird-poster {
+/* ------------------------------------------------------------------------------------------------------
+    ABOUT ME
+ ----------------------------------------------------------------------------------------------------- */
+.label-row {
+    padding: 24px var(--text);
+}
+
+.job {
+    padding: 30px var(--text) 36px;
+}
+
+.job p {
+    margin-top: 8px;
+    line-height: 1.3;
+}
+
+.dates {
+    padding: 36px var(--text);
+    font-family: var(--font-heading);
+}
+
+.hobby {
+    padding: var(--cell) var(--cell) 40px;
+}
+
+.hobby h3 {
+    margin-top: 17px;
+    font-size: 26px;
+}
+
+/* ------------------------------------------------------------------------------------------------------
+    PROJECT PAGES
+ ----------------------------------------------------------------------------------------------------- */
+.dashboard {
+    overflow: hidden;
+    background: var(--line);
+}
+
+.dashboard.loaded {
+    background: none;
+}
+
+.insight .number {
+    color: var(--blue);
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+.insight h3,
+.insight h3 ~ * {
+    margin-top: 12px;
+}
+
+.insight ul {
+    padding-left: 20px;
+    list-style: disc;
+}
+
+.insight li + li {
+    margin-top: 8px;
+}
+
+/* ------------------------------------------------------------------------------------------------------
+    FOOTER
+ ----------------------------------------------------------------------------------------------------- */
+.footer {
+    background: #000;
+    color: #fff;
+}
+
+.footer .row:last-child {
+    border-bottom: 0;
+}
+
+.footer-edge {
+    height: 80px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 0 32px 37px;
+    border: solid var(--line);
+    border-width: 0 1px;
+}
+
+.character {
+    position: relative;
+    width: 370px;
+    height: 318px;
+}
+
+.character img {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 272px;
+}
+
+.bubble {
+    position: absolute;
+    top: 0;
+    right: 0;
     display: grid;
     place-items: center;
-    background-color: #CEECF2;
-    border-radius: 15px;
-    padding: 50px 20px;
+    width: 175px;
+    height: 128px;
+    border-radius: 50%;
+    background: #fff;
+    color: #000;
+    font-size: 34px;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    text-align: center;
 }
 
-
-.bird-poster img {
-    width: 300px;
+.footer-links h2 {
+    margin: 12px 0 28px;
+    color: #e0e0e0;
+    font-size: 16px;
+    font-weight: 500;
+    text-transform: uppercase;
 }
 
-.bird-poster-description {
-    p {
-        font-size: 50px;
-        padding-top: 50px;
-        padding-bottom: 50px;
-    }
-
-    a {
-        text-decoration: none;
-    }
+.footer-links li + li {
+    margin-top: 10px;
 }
 
-.other-hobbies {
-    margin-top: 160px;
+.footer .email {
+    padding: 14px 0;
 }
 
-.sports, .books, .broadway {
-    height: 370px;
-    padding: 30px 10px;
-    margin-bottom: 30px;
-    border-radius: 15px;
+.made-by {
+    grid-column: span 2;
+    align-self: center;
+    font-family: var(--font-small);
+    font-size: 18px;
+    font-weight: 400;
+}
 
-    h4 {
-        background-color: black;
-        font-size: 26px;
-        text-align: center;
-        font-weight: 600;
-        color: white;
-        padding: 15px;
-        border-radius: 10px;
-        margin-bottom: 30px;
-        margin-left: 10px;
-        margin-right: 10px;
+/* ------------------------------------------------------------------------------------------------------
+    SCROLL ANIMATION (only when JavaScript runs and motion is welcome)
+ ----------------------------------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+    /* Applied to the content, so the grid lines stay still */
+    .js .scroll-fade > * {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
     }
 
-    div {
-        display: flex;
-        justify-content: center;
-        gap: 15px;
+    .js .scroll-fade.show > * {
+        opacity: 1;
+        transform: none;
     }
 }
 
-.sports {
-    background-color: #CEECF2;
-}
-
-.sports img {
-    width: 230px;
-}
-
-.books {
-    background-color: #80C7F2;
-}
-
-.broadway {
-    background-color: #CEECF2;
-}
-
-
-/**********************************************************************************
-    ABOUT ME PAGE: RESPONSIVENESS SECTION
- *********************************************************************************/
- @media screen and (max-width: 344px) {
-    /************************************************************
-        ABOUT ME SECTION
-    *************************************************************/
-    .about-me-picture {
-    
-        img {
-            width: 300px;
-        }
+/* ------------------------------------------------------------------------------------------------------
+    SMALLER SCREENS
+ ----------------------------------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+    :root {
+        --side: 32px;
+        --text: 24px;
     }
 
-    /************************************************************
-        HOBBIES SECTION
-    *************************************************************/
-    .bird-poster img {
-        width: 280px;
-    }
-
-    .hobbies-container h1 {
-        font-size: 48px;
-    }
- }
-
-
- @media screen and (min-width: 768px) {
-    /************************************************************
-        ABOUT ME SECTION
-    *************************************************************/
-    .about-me-section {
-        display: grid;
-        gap: 30px;
-        grid-template-areas: 
-            "section1 section2";
-
-        div:nth-of-type(1) {
-            grid-area: section1;
-            display: grid;
-            
-        }
-
-        div:nth-of-type(2) {
-            grid-area: section2;
-        }
-    }
-
-
-    /************************************************************
-        RESUME SECTION
-    *************************************************************/
-    .education section {
-        padding: 0px 25px;
-        margin: 20px 0px;
-        height: 200px;
-        grid-template-areas: 
-            "section1 section2";
-        
-        div:nth-of-type(1) {
-            grid-area: section1;
-
-            h4 {
-                font-size: 34px;
-                margin-bottom: 15px;
-            }
-
-            p {
-                font-size: 26px;
-            }
-        }
-
-        div:nth-of-type(2) {
-            grid-area: section2;
-            padding-top: 30px;
-            
-            p {
-                font-size: 20px;
-            }
-        }
-
-    }
-
-    .experiences section {
-        padding: 0px 25px;
-        margin: 20px 0px;
-        height: 200px;
-        grid-template-areas: 
-            "section1 section2";
-        
-        div:nth-of-type(1) {
-            grid-area: section1;
-
-            h4 {
-                font-size: 34px;
-                margin-bottom: 15px;
-            }
-
-            p {
-                font-size: 26px;
-            }
-        }
-
-        div:nth-of-type(2) {
-            grid-area: section2;
-            padding-top: 30px;
-            
-            p {
-                font-size: 20px;
-            }
-        }
-
-    }
-
-    .skills {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
-        grid-template-areas: 
-            "section1 section1 section1"
-            "section2 section3 section4";
-
-        h2 {
-            grid-area: section1;
-        }
-
-        section:nth-of-type(1) {
-            grid-area: section2;
-        }
-
-        section:nth-of-type(2) {
-            grid-area: section3;
-        }
-
-        section:nth-of-type(3) {
-            grid-area: section4;
-        }
-
-        section div ul {
-            padding-left: 20px;
-        }
-
-        section div {
-            height: 390px;
-        }
-    }
-
-    /************************************************************
-        HOBBIES SECTION
-    *************************************************************/
-    .bird-poster-description {
-        p {
-            padding-top: 20px;
-        }
-    }
-    .design-hobbies {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 30px;
-    }
-
-    .other-hobbies {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 30px;
-    }
- }
-
- @media screen and (min-width: 1024px) {
-    /************************************************************
-        ABOUT ME SECTION
-    *************************************************************/
-    .about-me-picture {
-        img {
-            width: 480px;
-        }
-    }
-
-    /************************************************************
-        RESUME SECTION
-    *************************************************************/
-    .resume-container {
-        max-width: 1350px;
-        margin: 0 auto;
-    }
-
-    .resume-container {
-        border-radius: 15px;
+    .title {
         padding-left: 40px;
         padding-right: 40px;
     }
 
-    .skills section div ul {
-        padding-left: 30px;
+    .strip .grid > * {
+        padding-left: 24px;
+        padding-right: 24px;
     }
 
-    /************************************************************
-        HOBBIES SECTION
-    *************************************************************/
-    .other-hobbies {
-        grid-template-columns: repeat(3, 1fr);
+    .footer-grid {
+        grid-template-columns: 1.6fr 1fr 1fr;
+        padding-left: 24px;
+    }
+}
+
+@media (max-width: 800px) {
+    :root {
+        --side: 16px;
+        --cell: 16px;
+        --text: 16px;
     }
 
-    .hobbies-container {
-        max-width: 1350px;
-        margin: 0 auto;
+    h3 {
+        font-size: 26px;
     }
- }
 
+    .nav-links {
+        display: none;
+    }
 
+    .nav .menu-button {
+        display: block;
+    }
+
+    .two,
+    .three {
+        grid-template-columns: 1fr;
+    }
+
+    .grid > * {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .grid > *:last-child {
+        border-bottom: 0;
+    }
+
+    .empty {
+        display: none;
+    }
+
+    /* Rows that read as one block on mobile have no line between their two cells */
+    .joined > *:first-child,
+    .grid > *:has(+ .empty:last-child) {
+        border-bottom: 0;
+    }
+
+    .joined > *:first-child {
+        padding-bottom: 0;
+    }
+
+    .joined > *:last-child {
+        padding-top: 16px;
+    }
+
+    .spacer {
+        height: 60px;
+    }
+
+    .title {
+        padding: 36px 16px 40px;
+    }
+
+    .title h1,
+    .title h2 {
+        font-size: min(40px, 10.4vw); /* Keeps long words on one line on small phones */
+    }
+
+    .subtitle {
+        margin-top: 14px;
+        font-size: 24px;
+    }
+
+    .lead {
+        margin-top: 14px;
+    }
+
+    .strip .grid > * {
+        padding: 28px 16px;
+    }
+
+    .strip p,
+    .card p {
+        overflow-wrap: anywhere;
+    }
+
+    .card {
+        padding-bottom: 56px;
+    }
+
+    .card p,
+    .job p {
+        font-size: 18px;
+    }
+
+    .profile {
+        aspect-ratio: 1;
+    }
+
+    .hello {
+        font-size: 30px;
+    }
+
+    .resume-row {
+        display: flex;
+        flex-direction: column-reverse;
+    }
+
+    .resume-row > * {
+        border: 0;
+    }
+
+    .resume-row .dates {
+        padding: 24px 16px 0;
+        color: var(--blue);
+        font-size: 16px;
+    }
+
+    .resume-row .job {
+        padding: 8px 16px 28px;
+    }
+
+    .job h3 {
+        font-size: 24px;
+    }
+
+    .footer-edge {
+        height: 48px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        padding: 18px 16px 24px;
+        row-gap: 24px;
+    }
+
+    .character {
+        grid-column: 1 / -1;
+        width: 100%;
+        max-width: 360px;
+        height: 290px;
+    }
+
+    .character img {
+        left: -8px;
+    }
+
+    .footer .email,
+    .made-by {
+        grid-column: 1 / -1;
+    }
+
+    .footer .email {
+        padding: 8px 0 0;
+        font-size: 19px;
+    }
+}
 
 /* ------------------------------------------------------------------------------------------------------
-    DASHBOARD PAGES
-    DASHBOARD PAGES
+    HELPERS
  ----------------------------------------------------------------------------------------------------- */
-/**********************************************************************************
-    DASHBOARDS
- *********************************************************************************/
-
-.tableau-embed-landings {
-    display: block;
-    margin-bottom: 450px;
+.h3 {
+    font-size: 32px;
 }
 
-.project h1 {
-    font-size: 50px;
-    margin-top: 40px;
-    margin-bottom: 40px;
-}
-
-.project h3 {
-    font-size: 34px;
-    margin-bottom: 20px;
-}
-
-.project p {
-    font-size: 18px;
-    line-height: 30px;
-    margin-bottom: 20px;
-}
-
-.project ul, .project ol {
-    padding-left: 50px;
-
-    li {
-        line-height: 34px;
+@media (max-width: 800px) {
+    .h3 {
+        font-size: 26px;
     }
 }
 
-.dashboard {
-    margin-top: 40px;
-    margin-bottom: 50px;
+/* Offset for links that jump to a section, so the sticky menu does not cover it */
+[id] {
+    scroll-margin-top: 74px;
 }
 
-.explore-more {
-    font-size: 34px;
+/* Text for screen readers only */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
-
-/**********************************************************************************
-    RESPONSIVENESS
- *********************************************************************************/
-@media screen and (min-width: 1024px) {
-    .dashboard-container {
-        max-width: 1350px;
-        margin: 0 auto;
-    }
-    
-}
-
-

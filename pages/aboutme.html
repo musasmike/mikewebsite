@@ -3,374 +3,204 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
-    <script src="https://public.tableau.com/javascripts/api/tableau-2.9.2.min.js" async></script>
-
+    <title>About Mike Musas</title>
+    <meta name="description" content="About Mike Musas, a data and business intelligence professional: experience, skills and interests.">
+    <link rel="icon" href="../img/MikeMusasLogoMarkDesign_Black.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;700&amp;family=Newsreader:opsz,wght@6..72,400..600&amp;family=Source+Sans+3:ital,wght@0,400;0,700;1,600&amp;display=swap">
     <link rel="stylesheet" href="../css/style.css">
-    <title>About Mike</title>
+    <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <!-- START: NAVIGATION BAR -->
-    <nav>
-        <!-- SIDEBAR -->
-        <ul class="sidebar" id="sidebar">
-            <li>
-                <a href="./aboutme.html">
-                    <img src="../img/MikeMusasLogoMarkDesign_Black.svg" alt="Mike's Logo" width="50">
-                    <img src="../img/close.svg" alt="Clone Menu" width="40" class="close">
-                </a>
-            </li>
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="./portfolio.html">Portfolio</a></li>
-            <li><a href="./aboutme.html">About Me</a></li>
-            <li><a href="https://www.linkedin.com/in/mike-musas/" target="_blank" rel="noreferrer">LinkedIn <span><img src="../img/LinkExternal.svg" alt="Mike's Logo" width="20"></span></a></li>
-        </ul>
+    <header class="nav row">
+        <div class="nav-inner">
+            <a href="../index.html"><img src="../img/MikeMusasLogoMarkDesign_Black.svg" alt="Mike Musas, home" width="50" height="50"></a>
+            <nav aria-label="Main">
+                <ul class="nav-links">
+                <li><a href="../index.html">HOME</a></li>
+                <li><a href="portfolio.html">PROJECTS</a></li>
+                <li><a href="aboutme.html" aria-current="page">ABOUT-ME</a></li>
+                <li><a href="https://www.linkedin.com/in/mike-musas/" target="_blank" rel="noreferrer">LINKEDIN <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="2" fill="#000"/><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="#fff" stroke-width="1.5"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                </ul>
+            </nav>
+            <button class="menu-button" id="menu-open" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><img src="../img/menu.svg" alt="" width="43" height="43"></button>
+        </div>
+    </header>
 
-        <!-- NAVIGATION MENU -->
-        <ul class="menu">
-            <li><a href="../index.html"><img src="../img/MikeMusasLogoMarkDesign_Black.svg" alt="Mike's Logo" width="50"></a></li>
-            <li class="hide-on-mobile"><a href="../index.html">Home</a></li>
-            <li class="hide-on-mobile"><a href="./portfolio.html">Portfolio</a></li>
-            <li class="hide-on-mobile"><a href="./aboutme.html" class="current-page">About Me</a></li>
-            <li class="hide-on-mobile"><a href="https://www.linkedin.com/in/mike-musas/" target="_blank" rel="noreferrer">LinkedIn <span><img src="../img/LinkExternal.svg" alt="External Link" width="20"></span></a></li>
-            <li onclick=showSidebar() class="menu-icon"><a href="#"><img src="../img/menu.svg" alt="Menu" width="40" ></a></li>
+    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+        <div class="mobile-menu-top">
+            <a href="../index.html"><img src="../img/MikeMusasLogoMark%20Design_White.svg" alt="Mike Musas, home" width="50" height="50"></a>
+            <button class="menu-button" id="menu-close" type="button" aria-label="Close menu"><img src="../img/close.svg" alt="" width="39" height="39"></button>
+        </div>
+        <ul>
+                <li><a href="../index.html">HOME</a></li>
+                <li><a href="portfolio.html">PROJECTS</a></li>
+                <li><a href="aboutme.html" aria-current="page">ABOUT-ME</a></li>
+                <li><a href="https://www.linkedin.com/in/mike-musas/" target="_blank" rel="noreferrer">LINKEDIN<span class="visually-hidden"> (opens in a new tab)</span></a></li>
         </ul>
-    </nav>
+    </div>
     <!-- END: NAVIGATION BAR -->
 
-
-    <!-- START: ABOUT ME CONTENT -->
-    <section class="aboutme">
-        
-
-        <!-- START: ABOUT ME SECTION -->
-        <div class='about-content'>
-            <div class="container">
-                
-                <h1 class='about-title scroll-fade'>About Me</h1>
-
-                <div class='about-me-section'>
-                    <div class='about-me-picture scroll-fade'>
-                        <img src="../img/ProfilePicture.jpg" alt="Mike "/>
-                    </div>
-
-                    <div class='about-me-description'>
-                        <br/>
-                        <br/>
-                        <p class="scroll-fade">
-                            Data and Business Intelligence professional with experience building 
-                            interactive dashboards (Tableau, Power BI, Looker Studio), redesigning 
-                            database architecture, and delivering data-driven insights that inform 
-                            leadership decisions. Proficient in SQL (PostgreSQL, SQL Server), Python, 
-                            BigQuery, and AWS, with hands-on experience in database design, data cleaning, 
-                            and pipeline development. Skilled in Agile project management (JIRA) and 
-                            collaborating across technical and non-technical teams.
-                        </p>
-                        <br/>
-
-                        <br/>
-                        <br/>
-                        <br/>
-                        <br/>
-
-                        <button class="btn-1 scroll-fade">
-                            <a href="https://www.linkedin.com/in/mike-musas/" target="_blank" rel="noreferrer">
-                                <span>Let's Connect</span> 
-                                <span><img src="../img/LinkExternal.svg" alt="External Link" width="25"></span>
-                            </a>
-                        </button>
-
-                        <br/>
-                        <br/>
-                        <br/>
-
-                        <div class='email-me scroll-fade'>
-                            <p>Email Me: <span>mike.k.musas@gmail.com</span></p>
-                        </div>
-                        
-                    </div>
+    <main id="main">
+        <div class="row">
+            <div class="grid ">
+                <div class="title scroll-fade">
+                    <h1>About Me</h1>
+                    <p class="subtitle">Data analyst</p>
                 </div>
             </div>
         </div>
-        <!-- END: ABOUT ME SECTION -->
-
-        <!-- START: RESUME SECTION -->
-        <section class='resume'>
-            <div class='resume-container'>
-            <h1>My Resume</h1>
-            <hr/>
-
-            <section class='education'>
-                <h2 class="scroll-fade">Education</h2>
-                <section class="scroll-fade">
-                    <div>
-                        <h4>M.S. Business Analytics</h4>
-                        <p>Southern Utah University</p>
-                    </div>
-
-                    <div>
-                        <p>Aug '22 - Aug '24</p>
-                    </div>
-                </section>
-
-                <section class="scroll-fade">
-                    <div>
-                        <h4>B.S. Industrial Engineering</h4>
-                        <p>Cyprus International University</p>
-                    </div>
-
-                    <div>
-                        <p>Feb '17 - Jun '21</p>
-                    </div>
-                </section>
-
-            </section>
-
-            <!-- EXPERIENCES -->
-            <section class='experiences'>
-                <h2 class="scroll-fade">Experiences</h2>
-
-                <section class="scroll-fade">
-                    <div>
-                        <h4>Business Systems Admin/Analyst</h4>
-                        <p>Vermont League of Cities & Towns</p>
-                    </div>
-
-                    <div>
-                        <p>Feb '25 - Current</p>
-                    </div>
-                </section>
-                
-                <section class="scroll-fade">
-                    <div>
-                        <h4>Data Analyst (Official title: Park Data Web Developer)</h4>
-                        <p>National Park Service</p>
-                    </div>
-
-                    <div>
-                        <p>Nov '24 - Aug '25</p>
-                    </div>
-                </section>
-
-                <section class="scroll-fade">
-                    <div>
-                        <h4>Data Analyst</h4>
-                        <p>Southern Utah University</p>
-                    </div>
-
-                    <div>
-                        <p>Feb '24 - Feb '25</p>
-                    </div>
-                </section>
-
-                <section class="scroll-fade">
-                    <div>
-                        <h4>MS-CSIA Graduate Assistant</h4>
-                        <p>Southern Utah University</p>
-                    </div>
-
-                    <div>
-                        <p>Jun '23 - Aug '24</p>
-                    </div>
-                </section>
-
-                <section class="scroll-fade">
-                    <div>
-                        <h4>Industrial Engineer Intern</h4>
-                        <p>Minerals and Metals Group (MMG)</p>
-                    </div>
-
-                    <div>
-                        <p>Jul '19 - Aug '19</p>
-                    </div>
-                </section>
-
-            </section>
-
-            <!-- SKILLS -->
-            <section class='skills'>
-                <h2 class="scroll-fade">Skills</h2>
-                <section class="scroll-fade">
-                    <div>
-                        <h4>Data Analytics</h4>
-                        <ul>
-                            <li>Tableau (Desktop, Prep, Online)</li>
-                            <li>Power BI</li>
-                            <li>Looker Studio</li>
-                            <li>Python</li>
-                            <li>SQL (PostgreSQL, SQL Server, MySQL)</li>
-                            <li>Microsoft Office Suite</li>
-                        </ul>
-                    </div>
-                </section>
-
-                <section class="scroll-fade">
-                    <div>
-                        <h4>Web Development</h4>
-                        <ul>
-                            <li>HTML/CSS</li>
-                            <li>Javascript</li>
-                        </ul>
-                    </div>
-                </section>
-
-                <section class="scroll-fade">
-                    <div>
-                        <h4>Tools & Platforms</h4>
-                        <ul>
-                            <li>Git & GitHub</li>
-                            <li>AWS</li>
-                            <li>JIRA</li>
-                            <li>Bigquery</li>
-                            <li>Databricks</li>
-                        </ul>
-                    </div>
-                </section>
-
-            </section>
-
+        <div class="row">
+            <div class="grid two">
+                <div class="cell"><div class="picture profile"><img src="../img/ProfilePicture.jpg" alt="Portrait of Mike Musas"></div></div>
+                <div class="cell stack">
+                    <p>Data and Business Intelligence professional with experience building interactive dashboards (Tableau, Power BI, Looker Studio), redesigning database architecture, and delivering data-driven insights that inform leadership decisions. Proficient in SQL (PostgreSQL, SQL Server), Python, BigQuery, and AWS, with hands-on experience in database design, data cleaning, and pipeline development. Skilled in Agile project management (JIRA) and collaborating across technical and non-technical teams.</p>
+                    <p><a class="button" href="https://www.linkedin.com/in/mike-musas/" target="_blank" rel="noreferrer">LET’S CONNECT <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="2" fill="#ceecf2"/><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="#044bd9" stroke-width="1.5"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+                    <p class="email">Email Me: <a href="mailto:mike.k.musas@gmail.com">mike.k.musas@gmail.com</a></p>
+                </div>
             </div>
-
-        </section>
-        <!-- END: RESUME SECTION -->
-
-        <!-- START: HOBBIES -->
-        <section class='hobbies'>
-            <div class='hobbies-container'>
-                <h1 class="scroll-fade">Hobbies & Interests</h1>
-                
-                <section class='design-hobbies'>
-                    <div class='bird-poster scroll-fade'>
-                        <img src="../img/birdarts.png" alt="Bird Posters"/>
-                    </div>
-
-                    <div class='bird-poster-description scroll-fade'>
-                        <p>
-                            When I'm not immersed in data, I explore my creative side through poster 
-                            design arts, crafting visually striking and meaningful pieces that reflect my passion 
-                            for aesthetics and storytelling.
-                        </p>
-
-                        <button class="btn-1">
-                            <a href="https://www.behance.net/mikemusaskaband" target="_blank" rel="noreferrer">
-                                <span>Design Works</span> 
-                                <span><img src="../img/LinkExternal.svg" alt="External Link" width="25"></span>
-                            </a>
-                        </button>
-                    </div>
-                </section>
-
-                <section class='other-hobbies'>
-                    <section class="scroll-fade">
-                        <div class='sports'>
-                            <h4>Sports</h4>
-                            <div>
-                                <img src="../img/sports.png" alt="Sports"/>
-                            </div>
-                        </div>
-                    </section>
-
-                    <section class="scroll-fade">
-                        <div class='books'>
-                            <h4>Favorite Books</h4>
-                            <div>
-                                <img src="../img/thehobbit.png" alt="The Hobbit"/>
-                                <img src="../img/mockingbird.png" alt="To Kill a Mockingbird"/>
-                            </div>
-                        </div>
-                    </section>
-
-                    <section class="scroll-fade">
-                        <div class='broadway'>
-                            <h4>Broadway</h4>
-                            <div>
-                                <img src="../img/lesmiserables.png" alt="Les Miserables"/>
-                            </div>
-                        </div>
-                    </section>
-
-                </section>
-
+        </div>
+        <div class="row strip">
+            <div class="grid three">
+                <div>
+                    <h2>Data Analytics</h2>
+                    <ul><li>Tableau (Desktop, Prep, Online)</li><li>Power BI</li><li>Looker Studio</li><li>Python</li><li>SQL (PostgreSQL, SQL Server, MySQL)</li><li>Microsoft Office Suite</li></ul>
+                </div>
+                <div>
+                    <h2>Web Development</h2>
+                    <ul><li>HTML/CSS</li><li>JavaScript</li></ul>
+                </div>
+                <div>
+                    <h2>Tools &amp; Platforms</h2>
+                    <ul><li>Git &amp; GitHub</li><li>AWS</li><li>JIRA</li><li>BigQuery</li><li>Databricks</li></ul>
+                </div>
             </div>
+        </div>
+        <div class="row">
+            <div class="grid ">
+                <div class="title scroll-fade">
+                    <h2>My<br>Resume</h2>
+                    <p class="subtitle">Education and experience</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="grid ">
+                <h3 class="label label-row">Education</h3>
+            </div>
+        </div>
+        <div class="row">
+            <div class="grid two resume-row">
+                <div class="job scroll-fade"><h3>M.S. Business Analytics</h3><p>Southern Utah University</p></div>
+                <p class="dates">Aug ’22 - Aug ’24</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="grid two resume-row">
+                <div class="job scroll-fade"><h3>B.S. Industrial Engineering</h3><p>Cyprus International University</p></div>
+                <p class="dates">Feb ’17 - Jun ’21</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="grid ">
+                <h3 class="label label-row">Experience</h3>
+            </div>
+        </div>
+        <div class="row">
+            <div class="grid two resume-row">
+                <div class="job scroll-fade"><h3>Business Systems Admin/Analyst</h3><p>Vermont League of Cities &amp; Towns</p></div>
+                <p class="dates">Feb ’25 - Current</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="grid two resume-row">
+                <div class="job scroll-fade"><h3>Data Analyst</h3><p>National Park Service (official title: Park Data Web Developer)</p></div>
+                <p class="dates">Nov ’24 - Aug ’25</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="grid two resume-row">
+                <div class="job scroll-fade"><h3>Data Analyst</h3><p>Southern Utah University</p></div>
+                <p class="dates">Feb ’24 - Feb ’25</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="grid two resume-row">
+                <div class="job scroll-fade"><h3>MS-CSIA Graduate Assistant</h3><p>Southern Utah University</p></div>
+                <p class="dates">Jun ’23 - Aug ’24</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="grid two resume-row">
+                <div class="job scroll-fade"><h3>Industrial Engineer Intern</h3><p>Minerals and Metals Group (MMG)</p></div>
+                <p class="dates">Jul ’19 - Aug ’19</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="grid ">
+                <div class="title scroll-fade">
+                    <h2>Hobbies &amp;<br>Interests</h2>
+                    <p class="subtitle">When I’m not immersed in data</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="grid two">
+                <div class="cell"><div class="picture"><img src="../img/posters.jpg" alt="Three bird posters designed by Mike: a puffin, an eagle and a kingfisher" loading="lazy"></div></div>
+                <div class="cell stack">
+                    <h3>Poster Design</h3>
+                    <p>I explore my creative side through poster design arts, crafting visually striking and meaningful pieces that reflect my passion for aesthetics and storytelling.</p>
+                    <p><a class="button" href="https://www.behance.net/mikemusaskaband" target="_blank" rel="noreferrer">DESIGN WORKS <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="2" fill="#ceecf2"/><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="#044bd9" stroke-width="1.5"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="grid three">
+                <div class="hobby scroll-fade"><div class="picture picture-contain"><img src="../img/sports.png" alt="Tennis and soccer illustrations" loading="lazy"></div><h3>Sports</h3></div>
+                <div class="hobby scroll-fade"><div class="picture picture-contain blue"><img src="../img/thehobbit.png" alt="The Hobbit book cover" loading="lazy"><img src="../img/mockingbird.png" alt="To Kill a Mockingbird book cover" loading="lazy"></div><h3>Favorite Books</h3></div>
+                <div class="hobby scroll-fade"><div class="picture picture-contain"><img src="../img/lesmiserables.png" alt="Les Misérables poster" loading="lazy"></div><h3>Broadway</h3></div>
+            </div>
+        </div>
 
-        </section>
-        <!-- END: HOBBIES SECTION -->
-       
-    </section>
-    <!-- END: ABOUT ME CONTENT -->
-
+        <div class="row"><div class="grid"><div class="spacer"></div></div></div>
+    </main>
 
     <!-- START: FOOTER SECTION -->
-    <footer>
-
-        <div class='footer'>
-            <div class="container">
-                <!-- Contact Information Details -->
-                <div class='contact-information'>
-                    <h1>LET'S CONNECT</h1>
-                    <div class='contact-buttons'>
-        
-                            <!-- LinkedIn Button -->
-                            <button class="btn-2">
-                                <a href="https://www.linkedin.com/in/mike-musas/" target="_blank" rel="noreferrer">
-                                    <span>LinkedIn</span> <span><img src="../img/LinkExternal.svg" alt="External Link" width="25"></span>
-                                </a>
-                            </button>
-        
-                            <!-- GitHub Button -->
-                            <button class="btn-2">
-                                <a href="https://github.com/musasmike" target="_blank" rel="noreferrer">
-                                    <span>GitHub</span> <span><img src="../img/LinkExternal.svg" alt="External Link" width="25"></span>
-                                </a>
-                            </button>
-        
-                    </div>
-    
-                    <div class='email-me'>
-                            <p>Email Me: <span>mike.k.musas@gmail.com</span></p>
-                    </div>
-    
+    <footer class="footer">
+        <div class="row"><div class="grid footer-edge"></div></div>
+        <div class="row">
+            <div class="footer-grid">
+                <div class="character">
+                    <img src="../img/CharacterProfile.png" alt="Cartoon portrait of Mike" width="272" height="272" loading="lazy">
+                    <p class="bubble">Let’s<br>Connect</p>
                 </div>
-    
-                <!-- Copyright -->
-                <div class='copyright'>
-                    <div>
-                        <img src="../img/CharacterProfile.png" alt="Mike Character" width="210" />
-                    </div>
-                    
-                    <p>&copy;MADE BY <span>MIKE MUSAS</span> | 2026</p>
+                <div class="footer-links">
+                    <h2>Discover</h2>
+                    <ul>
+                        <li><a href="portfolio.html">PROJECTS</a></li>
+                        <li><a href="aboutme.html">ABOUT-ME</a></li>
+                    </ul>
                 </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- Footer Menu -->
-        <div class="nav-footer-menu">
-            <div class="container">
-                <ul>
-                    <li>
-                        <a href="../index.html" >Home</a>
-                    </li>
-                    <li>
-                        <a href="./portfolio.html">Portfolio</a>
-                    </li>
-                    <li>
-                        <a href="./aboutme.html" class="current-page">About Me</a>
-                    </li>
-                </ul>
-
+                <div class="footer-links">
+                    <h2>Let’s connect</h2>
+                    <ul>
+                        <li><a href="https://www.linkedin.com/in/mike-musas/" target="_blank" rel="noreferrer">LINKEDIN <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="2" fill="#fff"/><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="#000" stroke-width="1.5"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/musasmike" target="_blank" rel="noreferrer">GITHUB <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="2" fill="#fff"/><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="#000" stroke-width="1.5"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </div>
+                <p class="email">Email Me: <a href="mailto:mike.k.musas@gmail.com">mike.k.musas@gmail.com</a></p>
+                <p class="made-by">&copy;MADE BY <strong>MIKE MUSAS</strong> | 2026</p>
             </div>
         </div>
-
-      </footer>
-      <!-- END: FOOTER SECTION -->
+        <div class="row"><div class="grid footer-edge"></div></div>
+    </footer>
+    <!-- END: FOOTER SECTION -->
 
     <!-- SCRIPTS LINKS -->
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
     <script src="../js/script.js"></script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DRR4LTEZS5"></script>
@@ -381,7 +211,5 @@
 
         gtag('config', 'G-DRR4LTEZS5');
     </script>
-    
 </body>
 </html>
-

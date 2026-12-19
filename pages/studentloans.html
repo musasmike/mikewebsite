@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Loans Summary | Mike Musas</title>
+    <meta name="description" content="Dashboard breaking down student debt by loan type, debt size, age and loan status.">
+    <link rel="icon" href="../img/MikeMusasLogoMarkDesign_Black.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;700&amp;family=Newsreader:opsz,wght@6..72,400..600&amp;family=Source+Sans+3:ital,wght@0,400;0,700;1,600&amp;display=swap">
+    <link rel="stylesheet" href="../css/style.css">
+    <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- START: NAVIGATION BAR -->
+    <header class="nav row">
+        <div class="nav-inner">
+            <a href="../index.html"><img src="../img/MikeMusasLogoMarkDesign_Black.svg" alt="Mike Musas, home" width="50" height="50"></a>
+            <nav aria-label="Main">
+                <ul class="nav-links">
+                <li><a href="../index.html">HOME</a></li>
+                <li><a href="portfolio.html" aria-current="page">PROJECTS</a></li>
+                <li><a href="aboutme.html">ABOUT-ME</a></li>
+                <li><a href="https://www.linkedin.com/in/mike-musas/" target="_blank" rel="noreferrer">LINKEDIN <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="2" fill="#000"/><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="#fff" stroke-width="1.5"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                </ul>
+            </nav>
+            <button class="menu-button" id="menu-open" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><img src="../img/menu.svg" alt="" width="43" height="43"></button>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+        <div class="mobile-menu-top">
+            <a href="../index.html"><img src="../img/MikeMusasLogoMark%20Design_White.svg" alt="Mike Musas, home" width="50" height="50"></a>
+            <button class="menu-button" id="menu-close" type="button" aria-label="Close menu"><img src="../img/close.svg" alt="" width="39" height="39"></button>
+        </div>
+        <ul>
+                <li><a href="../index.html">HOME</a></li>
+                <li><a href="portfolio.html" aria-current="page">PROJECTS</a></li>
+                <li><a href="aboutme.html">ABOUT-ME</a></li>
+                <li><a href="https://www.linkedin.com/in/mike-musas/" target="_blank" rel="noreferrer">LINKEDIN<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+    </div>
+    <!-- END: NAVIGATION BAR -->
+
+    <main id="main">
+        <div class="row">
+            <div class="grid ">
+                <div class="title scroll-fade">
+                    <h1>Student Loans<br>Summary</h1>
+                    <p class="subtitle">Who owes what, and on which loans</p>
+                </div>
+            </div>
+        </div>
+        <div class="row strip">
+            <div class="grid three">
+                <div>
+                    <h2>Project type</h2>
+                    <p>Dashboard</p>
+                </div>
+                <div>
+                    <h2>Built with</h2>
+                    <p>Tableau</p>
+                </div>
+                <div>
+                    <h2>Topics</h2>
+                    <p>Loan types, debt size, age, school types and loan status</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="grid two joined">
+                <div class="cell-text"><h2 class="h3">Overview</h2></div>
+                <div class="cell-text">
+                    <p>The Student Loans Summary dashboard shows how outstanding student debt is spread across borrowers. Five views break it down by loan type, debt size, age, school type and loan status, and each can be filtered by year to see how the picture has changed over time.</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="grid ">
+                <div class="cell"><div class="dashboard" id="viz1797699317324"></div></div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="grid ">
+                <div class="title scroll-fade">
+                    <h2>Insights</h2>
+                    <p class="subtitle">Observations from the dashboard</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="grid two">
+                <div class="cell-text insight scroll-fade"><p class="number">1</p><h3>Two Loan Types Dominate</h3><p>In 2024, unsubsidized Stafford loans made up about 37% of the dollars outstanding, and consolidation loans about 32%.</p></div>
+                <div class="cell-text insight scroll-fade"><p class="number">2</p><h3>A Few Borrowers Hold Much of the Debt</h3><p>Borrowers who owe more than $100,000 were about 8% of all borrowers in 2024, but held about 40% of the debt.</p></div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="grid two">
+                <div class="cell-text insight scroll-fade"><p class="number">3</p><h3>Debt Peaks in Mid-Career</h3><p>People aged 35 to 49 held about 39% of the dollars outstanding in 2024, more than any other age group.</p></div>
+                <div class="cell-text insight scroll-fade"><p class="number">4</p><h3>Repayment Is the Largest Status</h3><p>Repayment was the largest loan status in 2024, both in dollars and in number of recipients. Forbearance came second on both counts.</p></div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="grid ">
+                <div class="title scroll-fade">
+                    <h2>More<br>Projects</h2>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="grid two">
+                <a class="card scroll-fade" href="traveltowork.html">
+                    <div class="picture picture-art"><img src="../img/traveltowork.svg" alt="" loading="lazy"></div>
+                    <h3>Travel Time and Means to Work</h3>
+                    <p>Dashboard on how workers across the United States get to work, and how long it takes.</p>
+                </a>
+                <a class="card scroll-fade" href="crimeanalysis.html">
+                    <div class="picture picture-art"><img src="../img/crimeanalysis.svg" alt="" loading="lazy"></div>
+                    <h3>Crime Analysis</h3>
+                    <p>Dashboard exploring crime trends in the City of Los Angeles from 2020 to 2024.</p>
+                </a>
+            </div>
+        </div>
+        <div class="row">
+            <div class="grid two">
+                <div class="button-row"><a class="button" href="portfolio.html">EXPLORE MORE <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="2" fill="#ceecf2"/><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" fill="none" stroke="#044bd9" stroke-width="1.5"/></svg></a></div>
+                <div class="empty"></div>
+            </div>
+        </div>
+
+        <div class="row"><div class="grid"><div class="spacer"></div></div></div>
+    </main>
+
+    <!-- START: FOOTER SECTION -->
+    <footer class="footer">
+        <div class="row"><div class="grid footer-edge"></div></div>
+        <div class="row">
+            <div class="footer-grid">
+                <div class="character">
+                    <img src="../img/CharacterProfile.png" alt="Cartoon portrait of Mike" width="272" height="272" loading="lazy">
+                    <p class="bubble">Let’s<br>Connect</p>
+                </div>
+                <div class="footer-links">
+                    <h2>Discover</h2>
+                    <ul>
+                        <li><a href="portfolio.html">PROJECTS</a></li>
+                        <li><a href="aboutme.html">ABOUT-ME</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h2>Let’s connect</h2>
+                    <ul>
+                        <li><a href="https://www.linkedin.com/in/mike-musas/" target="_blank" rel="noreferrer">LINKEDIN <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="2" fill="#fff"/><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="#000" stroke-width="1.5"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/musasmike" target="_blank" rel="noreferrer">GITHUB <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="2" fill="#fff"/><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="#000" stroke-width="1.5"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </div>
+                <p class="email">Email Me: <a href="mailto:mike.k.musas@gmail.com">mike.k.musas@gmail.com</a></p>
+                <p class="made-by">&copy;MADE BY <strong>MIKE MUSAS</strong> | 2026</p>
+            </div>
+        </div>
+        <div class="row"><div class="grid footer-edge"></div></div>
+    </footer>
+    <!-- END: FOOTER SECTION -->
+
+    <!-- SCRIPTS LINKS -->
+    <script src="https://public.tableau.com/javascripts/api/tableau-2.9.2.min.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/script.js"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DRR4LTEZS5"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-DRR4LTEZS5');
+    </script>
+</body>
+</html>

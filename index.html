@@ -3,245 +3,175 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
-    <script src="https://public.tableau.com/javascripts/api/tableau-2.9.2.min.js" async></script>
-
+    <title>Welcome to Mike’s Portfolio</title>
+    <meta name="description" content="Portfolio of Mike Musas, a data analyst building dashboards, reports and machine learning projects.">
+    <link rel="icon" href="img/MikeMusasLogoMarkDesign_Black.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;700&amp;family=Newsreader:opsz,wght@6..72,400..600&amp;family=Source+Sans+3:ital,wght@0,400;0,700;1,600&amp;display=swap">
     <link rel="stylesheet" href="css/style.css">
-    <title>Welcome to Mike's Portfolio</title>
+    <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <!-- START: NAVIGATION BAR -->
-    <nav>
-        <!-- SIDEBAR -->
-        <ul class="sidebar" id="sidebar">
-            <li>
-                <a href="index.html">
-                    <img src="img/MikeMusasLogoMarkDesign_Black.svg" alt="Mike's Logo" width="50">
-                    <img src="img/close.svg" alt="Clone Menu" width="40" class="close">
-                </a>
-            </li>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="pages/portfolio.html">Portfolio</a></li>
-            <li><a href="pages/aboutme.html">About Me</a></li>
-            <li><a href="https://www.linkedin.com/in/mike-musas/" target="_blank" rel="noreferrer">LinkedIn <span><img src="img/LinkExternal.svg" alt="Mike's Logo" width="20"></span></a></li>
-        </ul>
-
-        <!-- NAVIGATION MENU -->
-        <ul class="menu">
-            <li><a href="index.html"><img src="img/MikeMusasLogoMarkDesign_Black.svg" alt="Mike's Logo" width="50"></a></li>
-            <li class="hide-on-mobile" ><a href="index.html" class="current-page">Home</a></li>
-            <li class="hide-on-mobile"><a href="pages/portfolio.html">Portfolio</a></li>
-            <li class="hide-on-mobile"><a href="pages/aboutme.html">About Me</a></li>
-            <li class="hide-on-mobile"><a href="https://www.linkedin.com/in/mike-musas/" target="_blank" rel="noreferrer">LinkedIn <span><img src="img/LinkExternal.svg" alt="External Link" width="20"></span></a></li>
-            <li onclick=showSidebar() class="menu-icon"><a href="#"><img src="img/menu.svg" alt="Menu" width="40" ></a></li>
-        </ul>
-    </nav>
-    <!-- END: NAVIGATION BAR -->
-
-    <!-- <hr class="outline"> -->
-
-    <!-- START: SHOWCASE -->
-    <header>
-        <div class="container">
-            <!-- Introduction Text -->
-            <div class="intro-details scroll-fade">
-                <div>
-                    <p>Hello, I am</p>
-                    <p><span class="auto-type"></span></p>
-                </div>
-
-                <!-- Call to action: Let's connect -->
-                <div>
-                    <p>
-                        I'm a passionate <span>data analyst</span> who enjoys working
-                        with data to uncover valuable insights that inform
-                        business decision-making.
-                    </p>
-                    <button class="btn-1"><a href="https://www.linkedin.com/in/mike-musas/" target="_blank" rel="noreferrer"><span>Let's Connect</span> <span><img src="img/LinkExternal.svg" alt="External Link" width="25"></span></a></button>
-                </div>
-            </div>
-
-            <!-- Profile Image -->
-            <div class="profile-image scroll-fade">
-                <img src="img/ProfilePicture.jpg" alt="Mike Profile Picture">
-            </div>
+    <header class="nav row">
+        <div class="nav-inner">
+            <a href="index.html"><img src="img/MikeMusasLogoMarkDesign_Black.svg" alt="Mike Musas, home" width="50" height="50"></a>
+            <nav aria-label="Main">
+                <ul class="nav-links">
+                <li><a href="index.html" aria-current="page">HOME</a></li>
+                <li><a href="pages/portfolio.html">PROJECTS</a></li>
+                <li><a href="pages/aboutme.html">ABOUT-ME</a></li>
+                <li><a href="https://www.linkedin.com/in/mike-musas/" target="_blank" rel="noreferrer">LINKEDIN <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="2" fill="#000"/><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="#fff" stroke-width="1.5"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                </ul>
+            </nav>
+            <button class="menu-button" id="menu-open" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><img src="img/menu.svg" alt="" width="43" height="43"></button>
         </div>
     </header>
-    <!-- END: SHOWCASE -->
 
-    <hr class="outline">
+    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+        <div class="mobile-menu-top">
+            <a href="index.html"><img src="img/MikeMusasLogoMark%20Design_White.svg" alt="Mike Musas, home" width="50" height="50"></a>
+            <button class="menu-button" id="menu-close" type="button" aria-label="Close menu"><img src="img/close.svg" alt="" width="39" height="39"></button>
+        </div>
+        <ul>
+                <li><a href="index.html" aria-current="page">HOME</a></li>
+                <li><a href="pages/portfolio.html">PROJECTS</a></li>
+                <li><a href="pages/aboutme.html">ABOUT-ME</a></li>
+                <li><a href="https://www.linkedin.com/in/mike-musas/" target="_blank" rel="noreferrer">LINKEDIN<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+    </div>
+    <!-- END: NAVIGATION BAR -->
 
-    <!--  START: SECTION  -->
-    <section>
-        <div class=""></div>
-    </section>
-    <!--  END: SECTION  -->
-
-    <!-- START: FEATURED PORTFOLIO SECTION -->
-    <section class="featured-portfolio-section">
-        <div class="container">
-            <!-- Title -->
-            <h1 class="scroll-fade">FEATURED PORTFOLIO</h1>
-            <h3 class="scroll-fade">Take a look at some of my work!</h3>
-            <p class="scroll-fade">
-                Explore amazing dashboards built with a variety of tools such as Tableau Desktop, Looker Studio, Plotly dash, etc. 
-                These projects includes topics such as data visualization, machine learning, data analysis.
-            </p>
-
-            <div class="featured-portfolio-cards">
-                <!-- First Featured Project -->
-                <a href="./pages/roadtrafficfatalities.html" class='featured-portfolio-card scroll-fade'>
-                  
-                    <div class='gradient'></div>
-                    <div class='descriptions'>
-                      <div>
-                        <h4>U.S. Road Traffic Fatalities</h4>
-                        <p>Dashboard</p>
-                      </div>
-                      
-                      <img src="img/MikeMusasLogoMark Design_White.svg" alt="Mike Logo White" width="50"/>
-                    </div>
-                </a>
-
-                <!-- Second Featured Project -->
-                <a href="./pages/superstoresales.html" class='featured-portfolio-card scroll-fade'>
-                  
-                    <div class='gradient'></div>
-                    <div class='descriptions'>
-                      <div>
-                        <h4>Super Store Sales</h4>
-                        <p>Dashboard</p>
-                      </div>
-                      
-                      <img src="img/MikeMusasLogoMark Design_White.svg" alt="Mike Logo White" width="50"/>
-                    </div>
-                    
-                </a>
-  
-                <!-- Third Featured Project -->
-                <a href="./pages/meteoritelandings.html" class='featured-portfolio-card scroll-fade'>
-                    
-                    <div class='gradient'></div>
-                    <div class='descriptions'>
-                      <div>
-                        <h4>Meteorite Landings</h4>
-                        <p>Dashboard</p>
-                      </div>
-                      
-                      <img src="img/MikeMusasLogoMark Design_White.svg" alt="Mike Logo White" width="50"/>
-                    </div>
-                    
-                </a>
-  
-                <!-- Fourth Featured Project -->
-                <a href="https://github.com/musasmike/applied_data_science_capstone" class='featured-portfolio-card scroll-fade' target="_blank" rel="noreferrer">
-                    
-                    <div class='gradient'></div>
-                    <div class='descriptions'>
-                      <div>
-                        <h4>SpaceX Rocket Landings</h4>
-                        <p>Machine Learning</p>
-                      </div>
-                      
-                      <img src="img/MikeMusasLogoMark Design_White.svg" alt="Mike Logo White" width="50"/>
-                    </div>
-                    
+    <main id="main">
+        <div class="row">
+            <div class="grid two">
+                <div class="cell">
+                    <div class="picture profile"><img src="img/ProfilePicture.jpg" alt="Portrait of Mike Musas"></div>
+                    <h1 class="hello">Hello, I am <span class="name auto-type">Mike Musas</span></h1>
+                    <p class="intro">I’m a passionate <strong>data analyst</strong> who enjoys working with data to uncover valuable insights that inform business decision-making.</p>
+                    <a class="button" href="https://www.linkedin.com/in/mike-musas/" target="_blank" rel="noreferrer">LET’S CONNECT <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="2" fill="#ceecf2"/><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="#044bd9" stroke-width="1.5"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </div>
+                <a class="card scroll-fade" href="pages/studentloans.html">
+                    <div class="picture picture-art"><img src="img/studentloans.svg" alt="" loading="lazy"></div>
+                    <p class="label">Most recent project</p>
+                    <h3>Student Loans Summary</h3>
+                    <p>Dashboard breaking down student debt by loan type, debt size, age and loan status.</p>
                 </a>
             </div>
-
-            <!-- Explore More Button -->
-                <button class="btn-1 scroll-fade">
-                    <a href="./pages/portfolio.html">
-                        <span>Explore More</span> <span><img src="img/arrowright.svg" alt="Right Arrow" width="25"></span>
-                    </a>
-                </button>
-
         </div>
-    </section>
-    <!-- END: FEATURED PORTFOLIO SECTION -->
+        <div class="row strip">
+            <div class="grid three">
+                <div>
+                    <h2><a href="pages/portfolio.html">Dashboard</a></h2>
+                    <p>Interactive Tableau dashboards on road safety, crime, retail, real estate and more.</p>
+                </div>
+                <div>
+                    <h2>Report</h2>
+                    <p>A study of the leading causes of traffic deaths in the USA, with recommendations.</p>
+                </div>
+                <div>
+                    <h2>Code</h2>
+                    <p>Machine learning and data analysis projects, with the full code on GitHub.</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="grid ">
+                <div class="title scroll-fade">
+                    <h2>Featured<br>Projects</h2>
+                    <p class="subtitle">Take a look at some of my work!</p>
+                    <p class="lead">Explore amazing dashboards built with a variety of tools such as Tableau Desktop, Looker Studio, Plotly dash, etc. These projects include topics such as data visualization, machine learning, data analysis.</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="grid two">
+                <a class="card scroll-fade" href="pages/roadtrafficfatalities.html">
+                    <div class="picture picture-art"><img src="img/roadtraffic.svg" alt="" loading="lazy"></div>
+                    <h3>U.S. Road Traffic Fatalities</h3>
+                    <p>Dashboard and report on the leading causes of traffic deaths in the USA in 2022.</p>
+                </a>
+                <a class="card scroll-fade" href="pages/superstoresales.html">
+                    <div class="picture picture-art"><img src="img/superstore.svg" alt="" loading="lazy"></div>
+                    <h3>Super Store Sales</h3>
+                    <p>Dashboard tracking a store’s sales, profits and regional performance over several years.</p>
+                </a>
+            </div>
+        </div>
+        <div class="row">
+            <div class="grid two">
+                <a class="card scroll-fade" href="pages/meteoritelandings.html">
+                    <div class="picture picture-art"><img src="img/meteoritelandings.svg" alt="" loading="lazy"></div>
+                    <h3>Meteorite Landings</h3>
+                    <p>Dashboard showing where meteorites have landed over time, and the largest ones by mass.</p>
+                </a>
+                <a class="card scroll-fade" href="https://github.com/musasmike/applied_data_science_capstone" target="_blank" rel="noreferrer">
+                    <div class="picture picture-art"><img src="img/spacex.svg" alt="" loading="lazy"></div>
+                    <h3>SpaceX Rocket Landings</h3>
+                    <p>Machine learning project from my applied data science capstone.<span class="visually-hidden"> (opens in a new tab)</span></p>
+                </a>
+            </div>
+        </div>
+        <div class="row">
+            <div class="grid two">
+                <div class="button-row"><a class="button" href="pages/portfolio.html">EXPLORE MORE <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="2" fill="#ceecf2"/><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" fill="none" stroke="#044bd9" stroke-width="1.5"/></svg></a></div>
+                <div class="empty"></div>
+            </div>
+        </div>
 
+        <div class="row"><div class="grid"><div class="spacer"></div></div></div>
+    </main>
 
     <!-- START: FOOTER SECTION -->
-    <footer>
-
-        <div class='footer'>
-            <div class="container">
-                <!-- Contact Information Details -->
-                <div class='contact-information'>
-                    <h1>LET'S CONNECT</h1>
-                    <div class='contact-buttons'>
-        
-                            <!-- LinkedIn Button -->
-                            <button class="btn-2">
-                                <a href="https://www.linkedin.com/in/mike-musas/" target="_blank" rel="noreferrer">
-                                    <span>LinkedIn</span> <span><img src="img/LinkExternal.svg" alt="External Link" width="25"></span>
-                                </a>
-                            </button>
-        
-                            <!-- GitHub Button -->
-                            <button class="btn-2">
-                                <a href="https://github.com/musasmike" target="_blank" rel="noreferrer">
-                                    <span>GitHub</span> <span><img src="img/LinkExternal.svg" alt="External Link" width="25"></span>
-                                </a>
-                            </button>
-        
-                    </div>
-    
-                    <div class='email-me'>
-                            <p>Email Me: <span>mike.k.musas@gmail.com</span></p>
-                    </div>
-    
+    <footer class="footer">
+        <div class="row"><div class="grid footer-edge"></div></div>
+        <div class="row">
+            <div class="footer-grid">
+                <div class="character">
+                    <img src="img/CharacterProfile.png" alt="Cartoon portrait of Mike" width="272" height="272" loading="lazy">
+                    <p class="bubble">Let’s<br>Connect</p>
                 </div>
-    
-                <!-- Copyright -->
-                <div class='copyright'>
-                    <div>
-                        <img src="img/CharacterProfile.png" alt="Mike Character" width="210" />
-                    </div>
-                    
-                    <p>&copy;MADE BY <span>MIKE MUSAS</span> | 2026</p>
+                <div class="footer-links">
+                    <h2>Discover</h2>
+                    <ul>
+                        <li><a href="pages/portfolio.html">PROJECTS</a></li>
+                        <li><a href="pages/aboutme.html">ABOUT-ME</a></li>
+                    </ul>
                 </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- Footer Menu -->
-        <div class="nav-footer-menu">
-            <div class="container">
-                <ul>
-                    <li>
-                        <a href="index.html" class="current-page">Home</a>
-                    </li>
-                    <li>
-                        <a href="pages/portfolio.html" >Portfolio</a>
-                    </li>
-                    <li>
-                        <a href="pages/aboutme.html" >About Me</a>
-                    </li>
-                </ul>
-
+                <div class="footer-links">
+                    <h2>Let’s connect</h2>
+                    <ul>
+                        <li><a href="https://www.linkedin.com/in/mike-musas/" target="_blank" rel="noreferrer">LINKEDIN <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="2" fill="#fff"/><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="#000" stroke-width="1.5"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/musasmike" target="_blank" rel="noreferrer">GITHUB <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="2" fill="#fff"/><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="#000" stroke-width="1.5"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </div>
+                <p class="email">Email Me: <a href="mailto:mike.k.musas@gmail.com">mike.k.musas@gmail.com</a></p>
+                <p class="made-by">&copy;MADE BY <strong>MIKE MUSAS</strong> | 2026</p>
             </div>
         </div>
-
-      </footer>
-      <!-- END: FOOTER SECTION -->
+        <div class="row"><div class="grid footer-edge"></div></div>
+    </footer>
+    <!-- END: FOOTER SECTION -->
 
     <!-- SCRIPTS LINKS -->
     <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-    <script src="js/script.js"></script>
-
     <script>
-        var typed = new Typed(".auto-type", {
-            strings: ["Mike Musas", "A Data Analyst"],
-            typeSpeed: 100,
-            backSpeed: 20,
-            loop: true
-        });
+        // Typing animation, skipped for visitors who prefer less motion
+        if (window.Typed && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            const name = document.querySelector(".auto-type");
+            name.textContent = "";
+            new Typed(name, {
+                strings: ["Mike Musas", "A Data Analyst"],
+                typeSpeed: 100,
+                backSpeed: 20,
+                loop: true
+            });
+        }
     </script>
+    <script src="js/script.js"></script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DRR4LTEZS5"></script>
     <script>
@@ -251,6 +181,5 @@
 
         gtag('config', 'G-DRR4LTEZS5');
     </script>
-    
 </body>
 </html>
